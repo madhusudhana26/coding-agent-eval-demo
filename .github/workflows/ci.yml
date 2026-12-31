@@ -21,6 +21,6 @@ jobs:
       - name: Unit and integration tests
         run: python -m unittest discover -s tests -v
       - name: Validation gates (gold pass, defectives fail)
-        run: python -m mcp_tool_eval validate
+        run: python -m coding_agent_eval validate
       - name: Determinism check
-        run: python -m mcp_tool_eval check-determinism
+        run: python -m coding_agent_eval check-determinism
