@@ -1,0 +1,100 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 3533 >>
+stream
+BT /F2 17 Tf 1 0 0 1 72 694.0 Tm (Coding-Agent Evaluation Demonstrator) Tj ET
+72 688.0 m 540 688.0 l 0.8 w S
+BT /F1 10.5 Tf 1 0 0 1 72 660.5 Tm (A small, self-contained demonstration of how coding-agent work is evaluated) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 72 643.0 Tm (deterministically: synthetic repositories with realistic issues, hidden verifier tests,) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 72 625.5 Tm (known-good and deliberately defective patches, and offline verification that reports) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 72 608.0 Tm (exactly which tests each patch breaks. Independently authored; fully synthetic; no) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 72 590.5 Tm (material from any employer, client, or assessment.) Tj ET
+BT /F2 13 Tf 1 0 0 1 72 560.5 Tm (1. Purpose and problem) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 72 541.0 Tm (Coding-agent benchmarks live or die by their verification discipline: tasks must have) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 72 523.5 Tm (unambiguous gold answers, hidden tests the agent never sees, and graders that distinguish) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 72 506.0 Tm (correct fixes from plausible-but-wrong ones. This demonstrator shows the complete) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 72 488.5 Tm (verification loop on a scale a reviewer can audit in minutes.) Tj ET
+BT /F2 13 Tf 1 0 0 1 72 458.5 Tm (2. Approach and design) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 72 439.0 Tm (-  Each task = issue.md \(problem statement\) + repo/ \(buggy baseline\) + hidden_tests/) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 72 421.5 Tm (   \(verifier tests, never shown to the agent\) + patches/ \(gold and defective fixes\).) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 72 404.0 Tm (-  A patch is a directory of files overlaid onto a fresh temporary copy of the repo -) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 72 386.5 Tm (   reviewable as plain source, no diff-engine dependency.) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 72 369.0 Tm (-  Dual oracle: the gold patch must pass every hidden test; every defective patch must fail) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 72 351.5 Tm (   - and the harness self-checks both invariants on every run \(validate\).) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 72 334.0 Tm (-  Verification runs offline in a subprocess: python -m unittest discover with a fixed) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 72 316.5 Tm (   environment; timings and temp paths are excluded so reports are byte-identical.) Tj ET
+BT /F2 13 Tf 1 0 0 1 72 286.5 Tm (3. Tasks) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 72 267.0 Tm (-  T1-textstats: fix a dropped-final-sentence bug AND implement avg_word_length without) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 72 249.5 Tm (   regressing word_count \(6 hidden tests\).) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 72 232.0 Tm (-  T2-inventory: fix an off-by-one boundary bug \(<= vs <\) WITHOUT breaking the low_stock API) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 72 214.5 Tm (   contract \(4 hidden tests; the api_break defective fixes the bug but changes the return) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 72 197.0 Tm (   type\).) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 72 179.5 Tm (-  T3-csvtools: phantom rows for empty input plus partial column renaming \(4 hidden tests) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 72 162.0 Tm (   covering edge cases\).) Tj ET
+BT /F2 13 Tf 1 0 0 1 72 132.0 Tm (4. How to run) Tj ET
+BT /F3 9 Tf 1 0 0 1 72 115.0 Tm (python -m unittest discover -s tests # harness test suite) Tj ET
+BT /F3 9 Tf 1 0 0 1 72 100.0 Tm (python -m coding_agent_eval validate # gold + defective self-test) Tj ET
+BT /F3 9 Tf 1 0 0 1 72 85.0 Tm (python -m coding_agent_eval run --task T1-textstats --patch gold) Tj ET
+BT /F1 9 Tf 1 0 0 1 286.0 40 Tm (1) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 1732 >>
+stream
+BT /F3 9 Tf 1 0 0 1 72 705.0 Tm (python -m coding_agent_eval check-determinism) Tj ET
+BT /F2 13 Tf 1 0 0 1 72 671.0 Tm (5. Validation method and actual results) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 72 651.5 Tm (Three gates, all executed on this build \(Python 3.13, Windows\):) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 72 634.0 Tm (-  Unit/integration tests: 19/19 pass.) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 72 616.5 Tm (-  validate: gold 3/3 pass, defectives 5/5 fail - each defective fails the precise hidden) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 72 599.0 Tm (   tests its defect predicts \(e.g. api_break fails test_low_stock_returns_sorted_names\).) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 72 581.5 Tm (-  check-determinism: YES - two full validations produce identical reports; content SHA-256) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 72 564.0 Tm (   7fa7ae16f178dd2c3d3ae5d8037cb3ba6627ad4fc8970018837a8c3fdf7ed81b.) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 72 546.5 Tm (Sample report: examples/sample_report.json in the project folder.) Tj ET
+BT /F2 13 Tf 1 0 0 1 72 516.5 Tm (6. Limitations) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 72 497.0 Tm (-  Patches are file overlays, not unified diffs \(stdlib has no diff engine\).) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 72 479.5 Tm (-  No real agent: the harness evaluates patches; any tool emitting changed files can plug in) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 72 462.0 Tm (   via run --patch <dir>. Zero model spend by design.) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 72 444.5 Tm (-  Three small single-language tasks; no build steps, dependency graphs, or multi-session) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 72 427.0 Tm (   horizons.) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 72 409.5 Tm (License: MIT. Full documentation: README.md in the project folder.) Tj ET
+BT /F1 9 Tf 1 0 0 1 286.0 40 Tm (2) Tj ET
+endstream
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000320 00000 n 
+0000000415 00000 n 
+0000000561 00000 n 
+0000004146 00000 n 
+0000004292 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+6076
+%%EOF

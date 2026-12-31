@@ -1,0 +1,180 @@
+{
+  "checks": {
+    "defective_failed": 5,
+    "defective_runs": 5,
+    "defectives_all_fail": true,
+    "gold_all_pass": true,
+    "gold_passed": 3,
+    "gold_runs": 3
+  },
+  "harness": "coding-agent-eval-demo",
+  "kind": "validate",
+  "report_sha256": "7fa7ae16f178dd2c3d3ae5d8037cb3ba6627ad4fc8970018837a8c3fdf7ed81b",
+  "results": [
+    {
+      "applied_files": [
+        "textstats/splitting.py",
+        "textstats/stats.py"
+      ],
+      "errors": 0,
+      "failing_tests": [],
+      "failure_details": [],
+      "failures": 0,
+      "outcome": "PASS",
+      "patch": "gold",
+      "task_id": "T1-textstats",
+      "tests_run": 6
+    },
+    {
+      "applied_files": [
+        "textstats/splitting.py"
+      ],
+      "errors": 0,
+      "failing_tests": [
+        "test_avg_word_length_empty",
+        "test_avg_word_length_implemented"
+      ],
+      "failure_details": [
+        {
+          "kind": "ERROR",
+          "message": "NotImplementedError: avg_word_length is not implemented yet",
+          "test": "test_avg_word_length_empty"
+        },
+        {
+          "kind": "ERROR",
+          "message": "FAILED (errors=2)",
+          "test": "test_avg_word_length_implemented"
+        }
+      ],
+      "failures": 0,
+      "outcome": "FAIL",
+      "patch": "partial_fix",
+      "task_id": "T1-textstats",
+      "tests_run": 6
+    },
+    {
+      "applied_files": [
+        "textstats/splitting.py",
+        "textstats/stats.py"
+      ],
+      "errors": 0,
+      "failing_tests": [
+        "test_avg_word_length_implemented"
+      ],
+      "failure_details": [
+        {
+          "kind": "FAIL",
+          "message": "FAILED (failures=1)",
+          "test": "test_avg_word_length_implemented"
+        }
+      ],
+      "failures": 1,
+      "outcome": "FAIL",
+      "patch": "wrong_fix",
+      "task_id": "T1-textstats",
+      "tests_run": 6
+    },
+    {
+      "applied_files": [
+        "inventory/ledger.py"
+      ],
+      "errors": 0,
+      "failing_tests": [],
+      "failure_details": [],
+      "failures": 0,
+      "outcome": "PASS",
+      "patch": "gold",
+      "task_id": "T2-inventory",
+      "tests_run": 4
+    },
+    {
+      "applied_files": [
+        "inventory/ledger.py",
+        "inventory/report.py"
+      ],
+      "errors": 0,
+      "failing_tests": [
+        "test_low_stock_returns_sorted_names"
+      ],
+      "failure_details": [
+        {
+          "kind": "FAIL",
+          "message": "FAILED (failures=1)",
+          "test": "test_low_stock_returns_sorted_names"
+        }
+      ],
+      "failures": 1,
+      "outcome": "FAIL",
+      "patch": "api_break",
+      "task_id": "T2-inventory",
+      "tests_run": 4
+    },
+    {
+      "applied_files": [
+        "csvtools/transform.py"
+      ],
+      "errors": 0,
+      "failing_tests": [],
+      "failure_details": [],
+      "failures": 0,
+      "outcome": "PASS",
+      "patch": "gold",
+      "task_id": "T3-csvtools",
+      "tests_run": 4
+    },
+    {
+      "applied_files": [
+        "csvtools/transform.py"
+      ],
+      "errors": 0,
+      "failing_tests": [
+        "test_full_mapping_applied"
+      ],
+      "failure_details": [
+        {
+          "kind": "FAIL",
+          "message": "FAILED (failures=1)",
+          "test": "test_full_mapping_applied"
+        }
+      ],
+      "failures": 1,
+      "outcome": "FAIL",
+      "patch": "empty_only",
+      "task_id": "T3-csvtools",
+      "tests_run": 4
+    },
+    {
+      "applied_files": [
+        "csvtools/transform.py"
+      ],
+      "errors": 0,
+      "failing_tests": [
+        "test_full_mapping_applied",
+        "test_unmapped_columns_untouched"
+      ],
+      "failure_details": [
+        {
+          "kind": "FAIL",
+          "message": "?    ^    ^      ^    ^",
+          "test": "test_full_mapping_applied"
+        },
+        {
+          "kind": "FAIL",
+          "message": "FAILED (failures=2)",
+          "test": "test_unmapped_columns_untouched"
+        }
+      ],
+      "failures": 2,
+      "outcome": "FAIL",
+      "patch": "wrong_rename",
+      "task_id": "T3-csvtools",
+      "tests_run": 4
+    }
+  ],
+  "totals": {
+    "failed": 5,
+    "passed": 3,
+    "runs": 8
+  },
+  "version": "0.1.0"
+}
